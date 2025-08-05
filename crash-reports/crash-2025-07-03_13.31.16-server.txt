@@ -1,0 +1,153 @@
+---- Minecraft Crash Report ----
+// Hey, that tickles! Hehehe!
+
+Time: 2025-07-03 13:31:16
+Description: Exception in server tick loop
+
+java.lang.RuntimeException: Mixin transformation of net.minecraft.class_2535 failed
+	at net.fabricmc.loader.impl.launch.knot.KnotClassDelegate.getPostMixinClassByteArray(KnotClassDelegate.java:427)
+	at net.fabricmc.loader.impl.launch.knot.KnotClassDelegate.tryLoadClass(KnotClassDelegate.java:323)
+	at net.fabricmc.loader.impl.launch.knot.KnotClassDelegate.loadClass(KnotClassDelegate.java:218)
+	at net.fabricmc.loader.impl.launch.knot.KnotClassLoader.loadClass(KnotClassLoader.java:119)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526)
+	at knot//net.minecraft.class_3242.method_14354(class_3242.java:86)
+	at knot//net.minecraft.class_3176.method_3823(class_3176.java:152)
+	at knot//net.minecraft.server.MinecraftServer.method_29741(MinecraftServer.java:671)
+	at knot//net.minecraft.server.MinecraftServer.method_29739(MinecraftServer.java:290)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.spongepowered.asm.mixin.transformer.throwables.MixinTransformerError: An unexpected critical error was encountered
+	at org.spongepowered.asm.mixin.transformer.MixinProcessor.applyMixins(MixinProcessor.java:392)
+	at org.spongepowered.asm.mixin.transformer.MixinTransformer.transformClass(MixinTransformer.java:234)
+	at org.spongepowered.asm.mixin.transformer.MixinTransformer.transformClassBytes(MixinTransformer.java:202)
+	at net.fabricmc.loader.impl.launch.knot.KnotClassDelegate.getPostMixinClassByteArray(KnotClassDelegate.java:422)
+	... 9 more
+Caused by: org.spongepowered.asm.mixin.throwables.MixinApplyError: Mixin [antixray.common.mixins.json:ConnectionMixin from mod antixray] from phase [DEFAULT] in config [antixray.common.mixins.json] FAILED during APPLY
+	at org.spongepowered.asm.mixin.transformer.MixinProcessor.handleMixinError(MixinProcessor.java:638)
+	at org.spongepowered.asm.mixin.transformer.MixinProcessor.handleMixinApplyError(MixinProcessor.java:589)
+	at org.spongepowered.asm.mixin.transformer.MixinProcessor.applyMixins(MixinProcessor.java:379)
+	... 12 more
+Caused by: org.spongepowered.asm.mixin.transformer.throwables.InvalidMixinException: @Shadow method method_10764 in antixray.common.mixins.json:ConnectionMixin from mod antixray was not located in the target class net.minecraft.class_2535. Using refmap antixray-common-refmap.json
+	at org.spongepowered.asm.mixin.transformer.MixinPreProcessorStandard.attachSpecialMethod(MixinPreProcessorStandard.java:436)
+	at org.spongepowered.asm.mixin.transformer.MixinPreProcessorStandard.attachShadowMethod(MixinPreProcessorStandard.java:412)
+	at org.spongepowered.asm.mixin.transformer.MixinPreProcessorStandard.attachMethods(MixinPreProcessorStandard.java:340)
+	at org.spongepowered.asm.mixin.transformer.MixinPreProcessorStandard.attach(MixinPreProcessorStandard.java:299)
+	at org.spongepowered.asm.mixin.transformer.MixinPreProcessorStandard.createContextFor(MixinPreProcessorStandard.java:277)
+	at org.spongepowered.asm.mixin.transformer.MixinInfo.createContextFor(MixinInfo.java:1292)
+	at org.spongepowered.asm.mixin.transformer.MixinApplicatorStandard.apply(MixinApplicatorStandard.java:203)
+	at org.spongepowered.asm.mixin.transformer.TargetClassContext.apply(TargetClassContext.java:437)
+	at org.spongepowered.asm.mixin.transformer.TargetClassContext.applyMixins(TargetClassContext.java:418)
+	at org.spongepowered.asm.mixin.transformer.MixinProcessor.applyMixins(MixinProcessor.java:363)
+	... 12 more
+
+
+A detailed walkthrough of the error, its code path and all known details is as follows:
+---------------------------------------------------------------------------------------
+
+-- System Details --
+Details:
+	Minecraft Version: 1.21.5
+	Minecraft Version ID: 1.21.5
+	Operating System: Windows 11 (amd64) version 10.0
+	Java Version: 21.0.7, Eclipse Adoptium
+	Java VM Version: OpenJDK 64-Bit Server VM (mixed mode, sharing), Eclipse Adoptium
+	Memory: 133753184 bytes (127 MiB) / 402653184 bytes (384 MiB) up to 8589934592 bytes (8192 MiB)
+	CPUs: 12
+	Processor Vendor: AuthenticAMD
+	Processor Name: AMD Ryzen 5 5600G with Radeon Graphics         
+	Identifier: AuthenticAMD Family 25 Model 80 Stepping 0
+	Microarchitecture: Zen 3
+	Frequency (GHz): 3.89
+	Number of physical packages: 1
+	Number of physical CPUs: 6
+	Number of logical CPUs: 12
+	Graphics card #0 name: Radeon RX550/550 Series
+	Graphics card #0 vendor: Advanced Micro Devices, Inc.
+	Graphics card #0 VRAM (MiB): 4096.00
+	Graphics card #0 deviceId: VideoController1
+	Graphics card #0 versionInfo: 31.0.21923.1000
+	Graphics card #1 name: AMD Radeon(TM) Graphics
+	Graphics card #1 vendor: Advanced Micro Devices, Inc.
+	Graphics card #1 VRAM (MiB): 4096.00
+	Graphics card #1 deviceId: VideoController2
+	Graphics card #1 versionInfo: 31.0.21923.1000
+	Memory slot #0 capacity (MiB): 16384.00
+	Memory slot #0 clockSpeed (GHz): 3.20
+	Memory slot #0 type: DDR4
+	Memory slot #1 capacity (MiB): 8192.00
+	Memory slot #1 clockSpeed (GHz): 3.20
+	Memory slot #1 type: DDR4
+	Memory slot #2 capacity (MiB): 16384.00
+	Memory slot #2 clockSpeed (GHz): 3.20
+	Memory slot #2 type: DDR4
+	Memory slot #3 capacity (MiB): 8192.00
+	Memory slot #3 clockSpeed (GHz): 3.20
+	Memory slot #3 type: DDR4
+	Virtual memory max (MiB): 77717.13
+	Virtual memory used (MiB): 16439.69
+	Swap memory total (MiB): 32768.00
+	Swap memory used (MiB): 2.03
+	Space in storage for jna.tmpdir (MiB): <path not set>
+	Space in storage for org.lwjgl.system.SharedLibraryExtractPath (MiB): <path not set>
+	Space in storage for io.netty.native.workdir (MiB): <path not set>
+	Space in storage for java.io.tmpdir (MiB): available: 181413.02, total: 306442.00
+	Space in storage for workdir (MiB): available: 469772.66, total: 669562.00
+	JVM Flags: 1 total; -Xmx8G
+	Fabric Mods: 
+		antixray: AntiXray 1.4.10
+			com_moandjiezana_toml_toml4j: toml4j 0.7.2
+		carpet: Carpet Mod 1.4.169+v250325
+		carpet-extra: Carpet Extra 1.4.170
+		fabric-api: Fabric API 0.128.1+1.21.5
+			fabric-api-base: Fabric API Base 0.4.62+73a52b4b49
+			fabric-api-lookup-api-v1: Fabric API Lookup API (v1) 1.6.96+86c3a9f149
+			fabric-biome-api-v1: Fabric Biome API (v1) 16.0.7+2dd063df49
+			fabric-block-api-v1: Fabric Block API (v1) 1.1.0+ed91556f49
+			fabric-block-view-api-v2: Fabric BlockView API (v2) 1.0.26+aa6d566c49
+			fabric-command-api-v1: Fabric Command API (v1) 1.2.70+f71b366f49
+			fabric-command-api-v2: Fabric Command API (v2) 2.2.49+73a52b4b49
+			fabric-commands-v0: Fabric Commands (v0) 0.2.87+df3654b349
+			fabric-content-registries-v0: Fabric Content Registries (v0) 10.0.14+3e6c1f7d49
+			fabric-convention-tags-v1: Fabric Convention Tags 2.1.33+7f945d5b49
+			fabric-convention-tags-v2: Fabric Convention Tags (v2) 2.15.2+6d9989f349
+			fabric-crash-report-info-v1: Fabric Crash Report Info (v1) 0.3.12+86c3a9f149
+			fabric-data-attachment-api-v1: Fabric Data Attachment API (v1) 1.8.5+6d9989f349
+			fabric-data-generation-api-v1: Fabric Data Generation API (v1) 22.5.2+a0fab30c49
+			fabric-dimensions-v1: Fabric Dimensions API (v1) 4.0.17+3e6c1f7d49
+			fabric-entity-events-v1: Fabric Entity Events (v1) 2.1.0+3ce7866349
+			fabric-events-interaction-v0: Fabric Events Interaction (v0) 4.0.15+64e3057949
+			fabric-game-rule-api-v1: Fabric Game Rule API (v1) 1.0.70+c327076a49
+			fabric-item-api-v1: Fabric Item API (v1) 11.4.1+e46fd76a49
+			fabric-item-group-api-v1: Fabric Item Group API (v1) 4.2.9+3459fc6149
+			fabric-lifecycle-events-v1: Fabric Lifecycle Events (v1) 2.6.0+230071a049
+			fabric-loot-api-v2: Fabric Loot API (v2) 3.0.48+3f89f5a549
+			fabric-loot-api-v3: Fabric Loot API (v3) 1.0.36+86c3a9f149
+			fabric-message-api-v1: Fabric Message API (v1) 6.1.0+fe971bba49
+			fabric-networking-api-v1: Fabric Networking API (v1) 4.5.0+775be32c49
+			fabric-object-builder-api-v1: Fabric Object Builder API (v1) 21.1.2+b8d6ba7049
+			fabric-particles-v1: Fabric Particles (v1) 4.1.2+112e550e49
+			fabric-recipe-api-v1: Fabric Recipe API (v1) 8.1.8+3235ab3249
+			fabric-registry-sync-v0: Fabric Registry Sync (v0) 6.1.22+cd64004349
+			fabric-rendering-data-attachment-v1: Fabric Rendering Data Attachment (v1) 0.3.64+73761d2e49
+			fabric-rendering-fluids-v1: Fabric Rendering Fluids (v1) 3.1.27+86c3a9f149
+			fabric-resource-conditions-api-v1: Fabric Resource Conditions API (v1) 5.0.21+73a52b4b49
+			fabric-resource-loader-v0: Fabric Resource Loader (v0) 3.1.7+847e5f5c49
+			fabric-screen-handler-api-v1: Fabric Screen Handler API (v1) 1.3.129+c327076a49
+			fabric-tag-api-v1: Fabric Tag API (v1) 1.0.17+ecf51cdc49
+			fabric-transfer-api-v1: Fabric Transfer API (v1) 5.4.24+7b20cbb049
+			fabric-transitive-access-wideners-v1: Fabric Transitive Access Wideners (v1) 6.3.17+f17a180c49
+		fabricloader: Fabric Loader 0.16.14
+			mixinextras: MixinExtras 0.4.1
+		fabrictailor: Fabric Tailor 2.6.6
+			config2brigadier: Config to Brigadier 2.0.1
+			fabric-permissions-api-v0: fabric-permissions-api 0.3.3
+		java: OpenJDK 64-Bit Server VM 21
+		minecraft: Minecraft 1.21.5
+	Server Running: true
+	Active Data Packs: vanilla, fabric, antixray, config2brigadier, fabric-convention-tags-v2, fabrictailor
+	Available Data Packs: antixray, config2brigadier, fabric, fabric-convention-tags-v2, fabrictailor, minecart_improvements, redstone_experiments, trade_rebalance, vanilla
+	Enabled Feature Flags: minecraft:vanilla
+	World Generation: Stable
+	World Seed: 2137641071702755069
+	Suppressed Exceptions: ~~NONE~~
+	Is Modded: Definitely; Server brand changed to 'fabric'
+	Type: Dedicated Server (map_server.txt)
